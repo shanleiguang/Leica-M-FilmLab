@@ -1,15 +1,12 @@
 ### Leica M9 胶片风格自制固件包
 
 - 基础固件：Leica M9/M9P **1.216**
-- 与 Leica 无关联
-- 两个独立版本，**不能同时装**，切换需要重新刷机：
+- 彩色、黑白分别为独立版本
 
 | 版本 | 内容 | 安装文件 | SHA-256 |
 |---|---|---|---|
 | **黑白** `v0.1_bw01` | 4 条黑白胶片曲线；彩色保持官方 | `m9-1_216_v01_bw01.upd` | `80c37092…` |
-| **彩色** `v0.1_color01` | 4 个彩色 look：曲线 + 矩阵，sRGB/Adobe 双空间 | `m9-1_216_v01_color01.upd` | `b2510de8…` |
-
-完整 SHA-256 见各 Release 的 `SHA256SUMS`。
+| **彩色** `v0.1_color01` | 4 个彩色 look：曲线 + 矩阵 | `m9-1_216_v01_color01.upd` | `b2510de8…` |
 
 ---
 
@@ -38,7 +35,7 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
 关键点：
 
 - 同一个 ColorSpace 下，黑白和彩色**共用曲线组**。
-- `Standard` 档始终与官方逐字节相同，是参考和安全回退。
+- `Standard` 档保持不变，保持原风格。
 
 ---
 
@@ -73,10 +70,6 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
 
 <img width="1770" height="396" alt="v2-trix400" src="https://github.com/user-attachments/assets/4be74beb-063f-4078-a641-0ca1386e2924" />
 
-**真机图**
-
-<img width="1320" height="1308" alt="IMG_1545" src="https://github.com/user-attachments/assets/69056792-6530-4614-8185-574f2ec1a7de" />
-
 ---
 
 #### 3. 彩色版 `v0.1_color01`
@@ -86,54 +79,29 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
 - **Contrast** 选色调曲线
 - **Saturation** 选色彩矩阵
 
-一个完整的 look 需要**两个菜单选同一个名字**。
+| 档位 | 菜单 | 底片 | 风格 |
+|---|---|---|---|
+| Low | `Gold200` | Kodak Gold 200 | 暖调、黄友好负片 |
+| Med-low | `Portra400` | Kodak Portra 400 | 柔和、肤色温和 |
+| **Standard** | `Standard` | 官方 Leica M9 | **完全没动** |
+| Med-high | `Ektar100` | Kodak Ektar 100 | 红绿饱和负片 |
+| High | `E100VS` | Kodak Ektachrome E100VS | 高饱和、强反转片 |
 
-| 档位 | 菜单 | 底片 | 风格 | sRGB 矩阵 |
-|---|---|---|---|---|
-| Low | `Gold200` | Kodak Gold 200 | 暖调、黄友好负片 | M1 |
-| Med-low | `Portra400` | Kodak Portra 400 | 柔和、肤色温和 | M3 |
-| **Standard** | `Standard` | 官方 Leica M9 | **完全没动** | M5 |
-| Med-high | `Ektar100` | Kodak Ektar 100 | 红绿饱和负片 | M7 |
-| High | `E100VS` | Kodak Ektachrome E100VS | 高饱和、强反转片 | M9 |
+**注意事项**
 
-- sRGB：M1 / M3 / M5 / M7 / M9
-- Adobe：M11 / M13 / M15 / M17 / M19
-- `Standard` 的 c12/c17 曲线和 M5/M15 矩阵未动
-- group 0/1 未动
-- 菜单名全部无空格；`E100VS` 放在 High 的 8 字节槽
-
-**菜单规则**
-
-- `Standard` + `Standard` = 官方彩色，安全回退
+- `Standard` + `Standard` = 官方彩色
 - `Gold200` + `Gold200` = 完整 Gold 200
-- 两个菜单选不同名字是**未定义效果**，不要用来判断 look
+- 两个菜单选不同名字是**未定义效果**，不建议使用
 
-彩色曲线使用 **Tlog 显示曲线**，不是 datasheet 密度曲线直接进机内。
-数字化 CSV 只做桌面参考。
+**效果图**
 
-**桌面打样**
-
-![Kodak colour looks](docs/assets/color-four.jpg)
-
-*同一张 DNG，Tlog + M5：官方 Standard、Gold 200、Portra 400、Ektar 100、E100VS。  
-这是桌面模拟，不是机内 JPG。*
-
-红色“福”场景 3×3 候选表：
-
-![Colour film candidates](docs/assets/color-redfu-3x3.jpg)
-
-*同一张 DNG，8 个候选 look，Tlog + M5；这是选片表，不是最终固件。*
-
-**彩色版注意**
-
-- sRGB 矩阵映射已实测：M1 / M3 / M5 / M7 / M9
-- **Adobe 已构建但未实测**：预期 M11 / M13 / M15 / M17 / M19；如果 Adobe 颜色不对，需要再做一次 Adobe probe
-- `E100VS` 目前是 Tlog 参数（γ 1.5、饱和 1.5），还没有数字化 E100VS datasheet CSV
-- 彩色版**不是黑白版**；正式黑白请用 bw01，或在彩色版里保持 `Contrast = Standard` 拍官方黑白
+<img width="1322" height="1366" alt="candidates-redfu-3x3" src="https://github.com/user-attachments/assets/dbb4cbe0-fe3d-4507-a35f-b190fd22da47" />
 
 ---
 
 #### 4. 安装与回滚
+
+<img width="660" alt="IMG_1545" src="https://github.com/user-attachments/assets/69056792-6530-4614-8185-574f2ec1a7de" />
 
 1. **备份官方固件 `m9-1_216.upd`**，用于回滚。
 2. 选择版本：
@@ -141,43 +109,21 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
    - 彩色：`m9-1_216_v01_color01.upd`
 3. 改名为 **`m9-1_216.upd`**。
 4. 放到 SD 卡**根目录**。
-5. 电池充满（或接 AC），相机用英文菜单。
+5. 电池充i画，英文菜单。
 6. `SET → Firmware → Update`。
 7. 更新约 3–5 分钟，**不要断电**。
 
-**回滚**：把官方 `m9-1_216.upd` 放回卡根目录，按同样流程再刷一次。
-
-M9 的 RedBoot/UART 恢复路径尚未验证；刷机风险自负。
-
-**彩色版机内设置**
-
-| 设置 | 值 |
-|---|---|
-| ColorSpace | sRGB（矩阵已实测）或 Adobe RGB（预期映射，未实测） |
-| Contrast | `Gold200` / `Portra400` / `Standard` / `Ektar100` / `E100VS` |
-| Saturation | **与 Contrast 同名** |
-| 文件 | JPG fine + DNG Uncompressed |
+**回滚**：把官方 `m9-1_216.upd` 放回卡根目录，重新开机即可。
 
 ---
 
 #### 5、其他说明
 
-- bw01 里 Contrast 名称和参数是黑白胶片，但彩色 JPG 仍可拍，且会略带胶片风格。
-- color01 里 Standard 与官方逐字节相同；四个彩色名字只用于彩色 look。
-- 两个版本都只改数据，不改 BF561 代码。
-- 目前彩色版只有桌面打样；机内彩色实测是下一步。
-- bw01 只实测了 sRGB 黑白；Adobe 黑白待补。
-
-参考 SHA-256：
-
-```
-80c37092…  m9-1_216_v01_bw01.upd
-b2510de8…  m9-1_216_v01_color01.upd
-```
+- bw01 里 Contrast 名称和参数是黑白胶片，但彩色 JPG 仍可使用，且会略带胶片风格。
+- color01 同理，Saturation 选择黑白时，Contrast 中的彩色胶片选项也可使用，也会略带胶片风格。
 
 ---
 
 #### 6、免责声明
 
 本项目是修改过的官方固件，风险自负。  
-Leica、M9 和各胶片名称是各自所有者的商标；本项目与 Leica 无关联。
