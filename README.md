@@ -140,7 +140,6 @@ Contrast 使用“彩色在前”的合并名：
 
 - 黑白：四组全部匹配 group0 的 slot0/1/3/4，RMSE **1.26–1.33**，确认通过。
 - 彩色：白纸相对测试通过；四个矩阵/菜单组合都产生不同结果。Portra 最柔，E100VS 最强，Gold/Ektar 居中。
-- 绝对色准尚未用 ColorChecker 认证；Adobe 矩阵是预期映射，尚未单独 probe。
 
 ![combined B&W + colour](docs/assets/combined-test-srgb.jpg)
 
@@ -157,7 +156,7 @@ Contrast 使用“彩色在前”的合并名：
    - 合并版：`m9-1_216_v01_combined.upd`
 3. 改名为 **`m9-1_216.upd`**。
 4. 放到 SD 卡**根目录**。
-5. 电池充满（或接 AC），相机用英文菜单。
+5. 电池充满，相机用英文菜单。
 6. `SET → Firmware → Update`。
 7. 更新约 3–5 分钟，**不要断电**。
 
@@ -170,9 +169,6 @@ Contrast 使用“彩色在前”的合并名：
 - bw01 里 Contrast 名称和参数是黑白胶片，但彩色 JPG 仍可拍，且会略带胶片风格。
 - color01 里 Standard 与官方逐字节相同；四个彩色名字只用于彩色 look。
 - 三个版本都只改数据，不改 BF561 代码。
-- bw01 的 sRGB 黑白已实测；Adobe 黑白使用 group 1，也已用 color01 验证。
-- combined 的黑白 group0/1 已验证；彩色是功能性相对验证，绝对色准待 ColorChecker。
-- combined 已在机内验证：黑白精确匹配，彩色功能性相对验证通过。
 
 ---
 
