@@ -1,12 +1,13 @@
 ### Leica M9 胶片风格自制固件包
 
 - 基础固件：Leica M9/M9P **1.216**
-- 彩色、黑白分别为独立版本
+- 黑白、彩色、合并版三个版本
 
 | 版本 | 内容 | 安装文件 | SHA-256 |
 |---|---|---|---|
 | **黑白** `v0.1_bw01` | 4 条黑白胶片曲线；彩色保持官方 | `m9-1_216_v01_bw01.upd` | `80c37092…` |
 | **彩色** `v0.1_color01` | 4 个彩色 look：曲线 + 矩阵 | `m9-1_216_v01_color01.upd` | `b2510de8…` |
+| **合并版** `v0.1_combined` | 一套固件：4 黑白 + 4 彩色 + Vintage | `m9-1_216_v01_combined.upd` | `594e5872…` |
 
 ---
 
@@ -108,7 +109,44 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
 
 ---
 
-#### 4. 安装与回滚
+#### 4. 合并版 `v0.1_combined`
+
+一套固件同时包含黑白和彩色，不需要重刷切换：
+
+| Group | 路径 | 内容 |
+|---|---|---|
+| 0 | 黑白 sRGB | T-Max 100 / Delta 3200 / Double-X 5222 / Tri-X 400 |
+| 1 | 黑白 Adobe | 同上四条黑白曲线 |
+| 2 | 彩色 sRGB | Gold200 / Portra400 / Ektar100 / E100VS + M1/M3/M7/M9 |
+| 3 | 彩色 Adobe | 同上四条彩色曲线 + M11/M13/M17/M19 |
+
+Contrast 使用“彩色在前”的合并名：
+
+| Contrast | 彩色模式（Saturation 选彩色名） | 黑白模式（Saturation 选 B&W / Vintage） |
+|---|---|---|
+| `Gold/TM` | Gold200 | T-Max 100 |
+| `Portra/3200` | Portra400 | Delta 3200 |
+| **`Standard`** | **官方** | **官方** |
+| `Ektar/5222` | Ektar100 | Double-X 5222 |
+| `VS/TriX` | E100VS | Tri-X 400 |
+
+用法：
+
+- 彩色：Saturation 选彩色名，Contrast 选同一行的合并名
+- 黑白：Saturation 选 `B&W` 或 `Vintage B&W`，Contrast 选同一行
+- `Standard + Standard` = 官方
+
+**机内测试**
+
+- 黑白：四组全部匹配 group0 的 slot0/1/3/4，RMSE **1.26–1.33**，确认通过。
+- 彩色：白纸相对测试通过；四个矩阵/菜单组合都产生不同结果。Portra 最柔，E100VS 最强，Gold/Ektar 居中。
+- 绝对色准尚未用 ColorChecker 认证；Adobe 矩阵是预期映射，尚未单独 probe。
+
+![combined B&W + colour](docs/assets/combined-test-srgb.jpg)
+
+![colour white-paper test](docs/assets/combined-chart-srgb.jpg)
+
+#### 5. 安装与回滚
 
 <img width="660" alt="IMG_1545" src="https://github.com/user-attachments/assets/69056792-6530-4614-8185-574f2ec1a7de" />
 
@@ -116,6 +154,7 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
 2. 选择版本：
    - 黑白：`m9-1_216_v01_bw01.upd`
    - 彩色：`m9-1_216_v01_color01.upd`
+   - 合并版：`m9-1_216_v01_combined.upd`
 3. 改名为 **`m9-1_216.upd`**。
 4. 放到 SD 卡**根目录**。
 5. 电池充满（或接 AC），相机用英文菜单。
@@ -126,16 +165,17 @@ raw → 扣黑位 → 白平衡 → Rec.709 亮度 → 2048 点色调曲线 → 
 
 ---
 
-#### 5、其他说明
+#### 6、其他说明
 
 - bw01 里 Contrast 名称和参数是黑白胶片，但彩色 JPG 仍可拍，且会略带胶片风格。
 - color01 里 Standard 与官方逐字节相同；四个彩色名字只用于彩色 look。
-- 两个版本都只改数据，不改 BF561 代码。
+- 三个版本都只改数据，不改 BF561 代码。
 - bw01 的 sRGB 黑白已实测；Adobe 黑白使用 group 1，也已用 color01 验证。
-- 目前彩色版只有桌面打样；机内彩色实测是下一步。
+- combined 的黑白 group0/1 已验证；彩色是功能性相对验证，绝对色准待 ColorChecker。
+- combined 已在机内验证：黑白精确匹配，彩色功能性相对验证通过。
 
 ---
 
-#### 6、免责声明
+#### 7、免责声明
 
 本项目是修改过的官方固件，风险自负。  
