@@ -61,10 +61,6 @@
 | Med-high | `Double-X 5222` |
 | High | `Tri-X 400` |
 
-MM 曲线按**无浅黄滤镜**拟合；使用黄镜会改变天空和蓝色的表现。
-
-![MM film4](docs/assets/mm-film4-final.jpg)
-
 ---
 
 ## M9 效果
@@ -72,6 +68,8 @@ MM 曲线按**无浅黄滤镜**拟合；使用黄镜会改变天空和蓝色的�
 ![M9 B&W](https://github.com/user-attachments/assets/7feef715-4881-4b15-ac04-a58467a8c629)
 
 ![M9 colour](https://github.com/user-attachments/assets/dbb4cbe0-fe3d-4507-a35f-b190fd22da47)
+
+![MM film4](docs/assets/mm-film4-final.jpg)
 
 ---
 
@@ -90,8 +88,6 @@ MM 曲线按**无浅黄滤镜**拟合；使用黄镜会改变天空和蓝色的�
 2. 把版本文件改名为 **`Mm-1_022.upm`**。
 3. 放到 SD 卡根目录。
 4. `SET → Firmware → Update`。
-
-**M9 与 MM 固件不可互刷。**
 
 ---
 
