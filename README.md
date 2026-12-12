@@ -6,42 +6,18 @@
 
 ## 版本
 
+当前仅保留 MM 发布：
+
 | 机型 | 版本 | 内容 | 安装文件 | SHA-256 |
 |---|---|---|---|---|
-| M9 | **m9_v0.3** | 合并版 + 全局范戴克棕调；`Vandyke Brown` | `m9-1_216_v0.3.upd` | `682d4225…` |
 | MM | **mm_v0.1** | 4 款黑白胶片 | `Mm-1_022_v01_mm01.upm` | `3d252a07…` |
 
-- M9 基础固件：**1.216**
 - MM 机型：**Leica M Monochrom (Typ 220)，一代 CCD**
 - MM 基础固件：**1.022**
-- Release：
-  - [M9 m9_v0.3](https://github.com/shanleiguang/Leica-M-FilmLab/releases/tag/m9_v0.3)
-  - [MM mm_v0.1](https://github.com/shanleiguang/Leica-M-FilmLab/releases/tag/mm_v0.1)
+- Release：[MM mm_v0.1](https://github.com/shanleiguang/Leica-M-FilmLab/releases/tag/mm_v0.1)
 
-### M9 v0.3 说明
-
-M9 v0.3 在合并版上加入一个**全局范戴克棕调**：
-
-- 低反差
-- 黑位抬起
-- 整体棕调
-- 使用 Double-X 5222 曲线
-
-机内设置：
-
-```
-Saturation = Vandyke Brown
-Contrast   = Ektar/5222
-```
-
-限制：
-
-- M9 彩色路径每个槽只有**一条共用曲线**，不能分别调暗部和高光
-- 所以这是**全局棕调**，不是完整 split-tone 范戴克
-- 高光不会独立变成乳白
-- 彩色 **Ektar100** Med-high 被 `Vandyke Brown` 替代
-- B&W Med-high **Double-X 5222** 保留不变
-- `Vintage B&W` 保留不变
+**M9 v0.3 范戴克已撤回。**  
+M9 的范戴克需要改 B&W 路径的固定色调；当前数据层没有入口，不能作为发布项。
 
 ---
 
@@ -54,7 +30,7 @@ Contrast   = Ektar/5222
 | `Gold/TM` | Gold200 | T-Max 100 |
 | `Portra/3200` | Portra400 | Delta 3200 |
 | **`Standard`** | **官方** | **官方** |
-| `Ektar/5222` | **Vandyke Brown** | Double-X 5222 |
+| `Ektar/5222` | Ektar100 | Double-X 5222 |
 | `VS/TriX` | E100VS | Tri-X 400 |
 
 彩色使用时，Contrast 和 Saturation 选**同一个名字**。
@@ -64,8 +40,6 @@ Contrast   = Ektar/5222
 - `Saturation = B&W`：中性黑白
 - `Saturation = Vintage B&W`：旧 Vintage 暖调
 - 再选 Contrast 行决定胶片曲线
-
-`Vandyke Brown` 是彩色路径的全局棕调，必须配 `Contrast = Ektar/5222`。
 
 ![M9 combined](docs/assets/combined-test-srgb.jpg)
 
@@ -113,7 +87,7 @@ MM 曲线按**无浅黄滤镜**拟合；使用黄镜会改变天空和蓝色的�
 
 - 所有版本都保留官方 **Standard**。
 - M9 合并版同时包含黑白和彩色；MM 只有黑白。
-- M9 v0.3 的范戴克是全局棕调近似，不是桌面 proof 的完整 split-tone。
+- M9 当前没有可用 Release；范戴克数据层不可实现，已撤回。
 - 安装前请确认机型和基础固件版本。
 - M9 的 RedBoot/UART 恢复路径尚未验证，刷机请自行承担风险。
 
