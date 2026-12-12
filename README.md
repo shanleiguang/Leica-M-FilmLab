@@ -40,8 +40,6 @@ Release 资产改名为 `m9-1_216_v02.upd`，SHA-256 不变：
 - 4 款彩色胶片
 - 原厂 `Vintage B&W`
 
-**不是范戴克固件，也没有改动 Vintage 色调。**
-
 ---
 
 ## M9 菜单
@@ -64,8 +62,6 @@ Release 资产改名为 `m9-1_216_v02.upd`，SHA-256 不变：
 - `Saturation = Vintage B&W`：原厂固定暖调
 - 再选 Contrast 行决定胶片曲线
 
-`Vintage B&W` 的色调是固定的，不能改成范戴克或蓝晒。
-
 ![M9 combined](docs/assets/combined-test-srgb.jpg)
 
 ---
@@ -79,8 +75,6 @@ Release 资产改名为 `m9-1_216_v02.upd`，SHA-256 不变：
 | **Standard** | **官方** |
 | Med-high | `Double-X 5222` |
 | High | `Tri-X 400` |
-
-MM 曲线按**无浅黄滤镜**拟合；使用黄镜会改变天空和蓝色的表现。
 
 ![MM film4](docs/assets/mm-film4-final.jpg)
 
@@ -112,9 +106,7 @@ MM 曲线按**无浅黄滤镜**拟合；使用黄镜会改变天空和蓝色的�
 
 - 所有版本都保留官方 **Standard**。
 - M9 合并版同时包含黑白和彩色；MM 只有黑白。
-- M9 v0.2 与合并版字节相同，只是 Release 资产文件名不同。
 - 安装前请确认机型和基础固件版本。
-- M9 的 RedBoot/UART 恢复路径尚未验证，刷机请自行承担风险。
 
 ---
 
