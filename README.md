@@ -28,14 +28,14 @@ Release：
 |---|---|---|
 | `Gold/TM` | Gold200 | T-Max 100 |
 | `Portra/3200` | Portra400 | Delta 3200 |
-| **`Standard`** | **官方** | **Acros 100 II**（v0.3 起） |
+| `Standard` | 官方 | **Acros 100 II**（v0.3 起） |
 | `Ektar/5222` | Ektar100 | Double-X 5222 |
 | `VS/TriX` | E100VS | Tri-X 400 |
 
 1. 彩色使用时：Contrast 和 Saturation 选**同一个名字**。
 2. 黑白使用时：`Saturation = B&W`为中性黑白，`Saturation = Vintage B&W`为原厂固定暖调，再选 Contrast 胶片曲线。
 3. **黑白 `Contrast = Standard` 即 Acros 100 II**。
-4. **ISO 2500 变成 `2500G`（颗粒档）**。替换 ISO2500 降噪表：小差值放大、大差值不动，让传感器自身的颗粒显出来。实测同一张原始数据：raw 域噪点 σ +37%，直出 JPEG 约 +10~30%；颗粒尺寸不变。
+4. **ISO 2500 变成 `2500G`（颗粒档）**。替换 ISO2500 降噪表，小差值放大、大差值不动，让传感器自身的颗粒显出来。实测 raw 域噪点 σ +37%，直出 JPEG 约 +10~30%（效果略少些），颗粒尺寸不变。
 
 
 ![M9 combined](docs/assets/combined-test-srgb.jpg)
@@ -63,7 +63,7 @@ Release：
 ### M9
 
 1. 保留官方 `m9-1_216.upd` 用于回滚。
-2. 把 Release 里的 `m9-1_216_v02.upd` 改名为 **`m9-1_216.upd`**。
+2. 把 Release 里的 `m9-1_216_v03.upd` 改名为 **`m9-1_216.upd`**。
 3. 放到 SD 卡根目录。
 4. 满电或接 AC，英文菜单，`SET → Firmware → Update`。
 5. 升级中不要断电。
@@ -82,7 +82,7 @@ Release：
 
 ## 说明
 
-- 所有版本都保留官方 **Standard**。
+- 所有版本都保留官方 **Standard**，M9 反差 Standard 代表 Acros100。
 - M9 合并版同时包含黑白和彩色；MM 只有黑白。
 - 安装前请确认机型和基础固件版本。
 
