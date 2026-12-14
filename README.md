@@ -6,7 +6,8 @@
 
 | 机型 | 版本 | 内容 | 安装文件 | SHA-256 |
 |---|---|---|---|---|
-| M9 | **m9_v0.2** | 4 款黑白 + 4 款彩色 + Vintage B&W | `m9-1_216_v02.upd` | `594e5872…` |
+| M9 | **m9_v0.3** | **9 款胶片**（5 黑白 + 4 彩色）+ ISO 2500G 颗粒档 | `m9-1_216_v03.upd` | `b9c49396…` |
+| M9 | m9_v0.2 | 4 款黑白 + 4 款彩色 + Vintage B&W | `m9-1_216_v02.upd` | `594e5872…` |
 | MM | **mm_v0.1** | 4 款黑白胶片 | `Mm-1_022_v01_mm01.upm` | `3d252a07…` |
 
 - M9 基础固件：**1.216**
@@ -15,8 +16,30 @@
 
 Release：
 
+- [M9 m9_v0.3](https://github.com/shanleiguang/Leica-M-FilmLab/releases/tag/m9_v0.3)
 - [M9 m9_v0.2](https://github.com/shanleiguang/Leica-M-FilmLab/releases/tag/m9_v0.2)
 - [MM mm_v0.1](https://github.com/shanleiguang/Leica-M-FilmLab/releases/tag/mm_v0.1)
+
+### M9 v0.3
+
+共 **9 款胶片**：5 款黑白（T-Max 100 / Delta 3200 / **Acros 100 II** / Double-X 5222 /
+Tri-X 400）+ 4 款彩色（Gold200 / Portra400 / Ektar100 / E100VS）。
+
+在 v0.2 基础上改两处，**彩色渲染完全不变**：
+
+1. **黑白 `Contrast = Standard` 换成 Acros 100 II**。只写黑白两组曲线（sRGB / Adobe），
+   彩色 `Standard` 仍是官方，菜单名字仍叫 `Standard`。
+2. **ISO 2500 变成 `2500G`（颗粒档）**。只替换 ISO2500 那一张降噪表：
+   小差值放大、大差值不动，让传感器自身的颗粒显出来。
+   实测同一张原始数据：raw 域噪点 σ +37%，直出 JPEG 约 +10~30%；颗粒尺寸不变。
+   ISO 值仍是 2500，EXIF 可能仍显示 2500；**彩色不建议用 2500G**。
+
+安装：把 `m9-1_216_v03.upd` 改名为 `m9-1_216.upd` 放卡根目录 → `SET → Firmware → Update`。
+回滚：官方 `m9-1_216.upd` 照同样步骤刷回。
+
+黑白 Standard 的五档对比（曲线域模拟，不含颗粒）：
+
+![M9 v0.3 B&W Standard = Acros 100 II](docs/assets/m9-v0.3-bw-standard-acros.jpg)
 
 ### M9 v0.2
 
@@ -35,11 +58,14 @@ M9 v0.2 即合并版，不再分别维护彩色、黑白独立版本，包含：
 |---|---|---|
 | `Gold/TM` | Gold200 | T-Max 100 |
 | `Portra/3200` | Portra400 | Delta 3200 |
-| **`Standard`** | **官方** | **官方** |
+| **`Standard`** | **官方** | **Acros 100 II**（v0.3 起） |
 | `Ektar/5222` | Ektar100 | Double-X 5222 |
 | `VS/TriX` | E100VS | Tri-X 400 |
 
 彩色使用时，Contrast 和 Saturation 选**同一个名字**。
+
+ISO 2500 在 v0.3 起显示为 `2500G`：它**就是 ISO 2500 这一档**，只是降噪表换成了颗粒版。
+想要胶片颗粒时选它；不想要颗粒时用 1250 / 1600，或刷回 v0.2。
 
 黑白使用时：
 
