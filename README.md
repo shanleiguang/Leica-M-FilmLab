@@ -91,3 +91,8 @@ Release：
 ## 免责声明
 
 本项目为非官方修改固件，刷机有风险，请自行承担；务必保留官方固件用于回滚。Leica、M9、M Monochrom 及胶片名称均为各自所有者的商标。
+
+## 赞助支持
+
+<img width="571" height="397" alt="sponsor_new" src="https://github.com/user-attachments/assets/3a843bc6-c1d7-41a2-aca2-674a0fbdfbee" />
+
